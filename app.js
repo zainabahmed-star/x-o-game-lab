@@ -21,33 +21,34 @@
 /*-------------------------------- Constants --------------------------------*/
 
 /*-------------------------------- Variables --------------------------------*/
-let x = 'x'
-PlayingUser = ''
+// let x = 'x'
+// PlayingUser = ''
+
 /*------------------------ Cached Element References ------------------------*/
-const Msg = document.querySelector('#message')
-const BoarD = document.querySelector('.board')
-const SQR = document.querySelector('.sqr')
+// const Msg = document.querySelector('#message')
+// const BoarD = document.querySelector('.board')
+// const SQR = document.querySelector('.sqr')
 
 /*----------------------------- Event Listeners -----------------------------*/
-Msg.textContent = 'Its x turn'
+// Msg.textContent = 'Its x turn'
 
-BoarD.addEventListener('click', function(event){
-    const clicked = event.target 
-    if (clicked && clicked.textContent === ''){
-        clicked.textContent = x;
-    } else if (x === 'x'){
-        x = 'o';
-    } else {
-        x = 'x'
-    }
+// BoarD.addEventListener('click', function(event){
+//     const clicked = event.target 
+//     if (clicked && clicked.textContent === ''){
+//         clicked.textContent = x;
+//     } else if (x === 'x'){
+//         x = 'o';
+//     } else {
+//         x = 'x'
+//     }
     
-    // event.target.textContent = 'O'
+//     // event.target.textContent = 'O'
     
-    // if (clicked){
-    //     event.target.textContent = 'X'
-    // }
+//     // if (clicked){
+//     //     event.target.textContent = 'X'
+//     // }
 
-})
+// })
     // if (PlayingUser === 'X'){
     //     Msg.textContent = 'X'
     // }
@@ -68,9 +69,98 @@ BoarD.addEventListener('click', function(event){
 //     }
 // })
 
+/*-------------------------------- Functions --------------------------------*/
 
+/*-------------------------------- Constants --------------------------------*/
 
+/*-------------------------------- Variables --------------------------------*/
+turn = 'x'
+active = true
 
+const combinaTion = [
+  [0, 1, 2], 
+  [3, 4, 5], 
+  [6, 7, 8], 
+  [0, 3, 6], 
+  [1, 4, 7], 
+  [2, 5, 8], 
+  [0, 4, 8], 
+  [2, 4, 6] 
+];
+/*------------------------ Cached Element References ------------------------*/
+const SQR = document.querySelectorAll('.sqr')
+const Msg = document.querySelector('#message')
+const BoarD = document.querySelector('.board')
+const ReSet = document.querySelector('#reset');
+/*----------------------------- Event Listeners -----------------------------*/
+Msg.textContent = `It's ${turn}'s turn`;
+
+BoarD.addEventListener('click', function(event) {
+    const clicked = event.target; 
+    
+    if (active && clicked.classList.contains('sqr') && clicked.textContent === '') {
+        clicked.textContent = turn;
+        
+        CheckW();
+        
+        if (active) {
+            if (turn === 'x') {
+                turn = 'o';
+            } else {
+                turn = 'x';
+            }
+            Msg.textContent = `It's ${turn}'s turn`;
+        }
+    }
+});
+
+ReSet.addEventListener('click', function() {
+    turn = 'X';
+    active = true;
+    Msg.textContent = `It's ${turn}'s turn`;
+    SQR.forEach(sqr => {
+        sqr.textContent = '';
+    });
+});
 
 
 /*-------------------------------- Functions --------------------------------*/
+
+function CheckW(){
+    let WinRound = false
+
+    for (let i = 0; i < combinaTion.length; i++) {
+        const c = combinaTion[i];
+        const cA = SQR[c[0]].textContent;
+        const cB = SQR[c[1]].textContent;
+        const cC = SQR[c[2]].textContent;
+
+        if (cA !== '' && cB !== '' && cC !== '') {
+            if (cA === cB && cA === cC) {
+                WinRound = true;
+            }
+        }
+    }
+    if (WinRound) {
+        Msg.textContent = `Player ${turn} wins the game!`;
+        active = false;
+    }
+    if (active) {
+        let boardFilled = true;
+        
+        SQR.forEach(sqr => {
+            if (sqr.textContent === '') {
+                boardFilled = false;
+            }
+        });
+
+        if (boardFilled) {
+            Msg.textContent = "It's a tie!";
+            active = false;
+        }
+    }
+}
+
+
+
+
